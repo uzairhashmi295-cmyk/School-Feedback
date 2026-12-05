@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback & Suggestion Portal</title>
+    <style>
+        :root {
+            --primary-navy: #0a2342;
+            --secondary-blue: #184e77;
+            --accent-gold: #d4af37;
+            --bg-light: #f4f6f9;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-blue));
+            color: var(--white);
+            padding: 1.8rem 1rem;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-gold);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            color: #e2e8f0;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto 3rem auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--primary-navy);
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+            box-shadow: 0 0 0 3px rgba(24, 78, 119, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .rating-group {
+            display: flex;
+            gap: 10px;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+        }
+
+        .rating-group input {
+            display: none;
+        }
+
+        .rating-group label {
+            font-size: 1.9rem;
+            color: #cbd5e1;
+            cursor: pointer;
+            margin: 0;
+            transition: color 0.2s;
+        }
+
+        .rating-group input:checked ~ label,
+        .rating-group label:hover,
+        .rating-group label:hover ~ label {
+            color: var(--accent-gold);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.95rem;
+            background-color: var(--primary-navy);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--secondary-blue);
+        }
+
+        .btn-submit:disabled {
+            background-color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        .status-box {
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1.2rem;
+            font-weight: 500;
+            text-align: center;
+            display: none;
+        }
+
+        .status-success {
+            background-color: #dcfce7;
+            color: var(--success);
+            border: 1px solid #86efac;
+        }
+
+        .status-error {
+            background-color: #fee2e2;
+            color: var(--danger);
+            border: 1px solid #fca5a5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Student Feedback & Suggestion Portal</h1>
+        <p>Your feedback is confidential and directly reviewed by the administration</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <form id="feedback-form">
+                <div class="form-group">
+                    <label for="studentName">Full Name (Optional / Leave blank for Anonymous)</label>
+                    <input type="text" id="studentName" name="Name" placeholder="Enter your name or leave blank">
+                </div>
+
+                <div class="form-group">
+                    <label for="userClass">Class & Section</label>
+                    <input type="text" id="userClass" name="Class_Section" placeholder="e.g., Class 10th-C" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="Category" required>
+                        <option value="Academics & Teaching">Academics & Teaching</option>
+                        <option value="Discipline & Management">Discipline & Management</option>
+                        <option value="Labs & Facilities">Labs & Facilities</option>
+                        <option value="Sports & Co-Curricular">Sports & Co-Curricular</option>
+                        <option value="General Suggestion">General Suggestion</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Overall Rating</label>
+                    <div class="rating-group">
+                        <input type="radio" id="star5" name="Rating" value="5 Stars" checked><label for="star5">★</label>
+                        <input type="radio" id="star4" name="Rating" value="4 Stars"><label for="star4">★</label>
+                        <input type="radio" id="star3" name="Rating" value="3 Stars"><label for="star3">★</label>
+                        <input type="radio" id="star2" name="Rating" value="2 Stars"><label for="star2">★</label>
+                        <input type="radio" id="star1" name="Rating" value="1 Star"><label for="star1">★</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Feedback / Suggestion</label>
+                    <textarea id="message" name="Message" placeholder="Write your message clearly..." required></textarea>
+                </div>
+
+                <button type="submit" id="submit-btn" class="btn-submit">Submit Feedback</button>
+
+                <div id="status-message" class="status-box"></div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Confidential Student Feedback System
+    </footer>
+
+    <script>
+        const SCRIPT_URL = 'YOUR_GOOGLE_SCRIPT_URL_HERE';
+        const form = document.getElementById('feedback-form');
+        const statusBox = document.getElementById('status-message');
+        const submitBtn = document.getElementById('submit-btn');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            if (!SCRIPT_URL || SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycbzDPpXtfsJtqIk_ywkv4CRXEPiV26cbM_d9WjuhaVNRU4qXRQ95w0GYpl5dlVYwu0CM/exec')) {
+                statusBox.className = 'status-box status-error';
+                statusBox.textContent = 'Setup incomplete: Please add your Google Apps Script URL in the code.';
+                statusBox.style.display = 'block';
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            statusBox.style.display = 'none';
+
+            const formData = new FormData(form);
+            const params = new URLSearchParams();
+            for (const [key, value] of formData.entries()) {
+                params.append(key, value);
+            }
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: params
+                });
+
+                statusBox.className = 'status-box status-success';
+                statusBox.textContent = 'Thank you! Your feedback has been submitted securely.';
+                statusBox.style.display = 'block';
+                form.reset();
+            } catch (error) {
+                statusBox.className = 'status-box status-error';
+                statusBox.textContent = 'Network error. Please check your internet and try again.';
+                statusBox.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Feedback';
+            }
+        });
+    </script>
+</body>
+</html>
